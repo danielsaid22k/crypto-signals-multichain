@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crypto Signals Multichain</title>
+  <meta name="description" content="Automated multichain crypto signal SaaS with market scanning, scoring, Telegram alerts, subscription plans and payment integration." />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #08111f;
+      color: #f4f7fb;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      position: sticky;
+      top: 0;
+      background: rgba(8,17,31,0.95);
+      backdrop-filter: blur(10px);
+      z-index: 10;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
+      color: #c8d3e3;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .hero {
+      padding: 92px 0 70px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px;
+      color: #a9c7ff;
+      background: rgba(255,255,255,0.03);
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 8vw, 76px);
+      line-height: 1.05;
+      max-width: 900px;
+      margin: 0 auto 24px;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 0 auto;
+      color: #b7c3d3;
+      font-size: 19px;
+    }
+
+    .hero-buttons {
+      margin-top: 34px;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #08111f;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.04);
+      color: #ffffff;
+    }
+
+    section {
+      padding: 74px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      color: #9fadc0;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: #0d192b;
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 26px;
+      border-radius: 18px;
+    }
+
+    .card h3 {
+      margin-bottom: 12px;
+      font-size: 20px;
+    }
+
+    .card p {
+      color: #aeb9c8;
+      font-size: 15px;
+    }
+
+    .plans .card {
+      text-align: center;
+    }
+
+    .plan-name {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .plan-sub {
+      color: #93a5ba;
+      margin-bottom: 20px;
+    }
+
+    .plan-list {
+      list-style: none;
+      text-align: left;
+      display: grid;
+      gap: 10px;
+      color: #c4cfdd;
+    }
+
+    .plan-list li::before {
+      content: "✓";
+      margin-right: 8px;
+      font-weight: bold;
+    }
+
+    .highlight {
+      border: 1px solid rgba(130,170,255,0.5);
+      transform: translateY(-6px);
+    }
+
+    .architecture {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      text-align: center;
+    }
+
+    .provider {
+      padding: 18px 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: #0d192b;
+      border-radius: 14px;
+      color: #d5dfec;
+      font-weight: 700;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 26px 16px;
+      background: #0d192b;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 30px;
+      margin-bottom: 5px;
+    }
+
+    .stat span {
+      color: #94a3b7;
+      font-size: 14px;
+    }
+
+    .sale-box {
+      background: linear-gradient(135deg, #0d192b, #14243c);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 38px;
+      border-radius: 22px;
+    }
+
+    .sale-box h2 {
+      font-size: 34px;
+      margin-bottom: 14px;
+    }
+
+    .sale-box p {
+      color: #b7c1cf;
+      max-width: 820px;
+    }
+
+    .sale-points {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 24px;
+      color: #d7dfeb;
+    }
+
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: #8391a4;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .disclaimer {
+      margin-top: 18px;
+      color: #728095;
+      font-size: 13px;
+    }
+
+    @media (max-width: 850px) {
+      .grid,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .architecture {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .sale-points {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 70px;
+      }
+
+      .highlight {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <div class="brand">Crypto Signals Multichain</div>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#plans">Plans</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#acquisition">Acquisition</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container">
+      <div class="badge">Automated Crypto Signal SaaS</div>
+
+      <h1>Multichain crypto intelligence built for recurring revenue.</h1>
+
+      <p>
+        Crypto Signals Multichain is a commercial-ready platform that combines
+        automated market scanning, scoring, Telegram signal delivery,
+        subscriptions and payment infrastructure in one modular system.
+      </p>
+
+      <div class="hero-buttons">
+        <a class="btn btn-primary" href="#features">Explore the platform</a>
+        <a class="btn btn-secondary" href="#acquisition">Acquisition details</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <div class="section-title">
+        <h2>Built as a product, not just a bot</h2>
+        <p>
+          The platform is structured to support crypto monitoring,
+          signal distribution and paid subscription workflows.
+        </p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Automated Market Scanning</h3>
+          <p>
+            Continuous crypto market monitoring with filtering, scoring
+            and opportunity detection.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Telegram Signal Delivery</h3>
+          <p>
+            Automated delivery of crypto opportunities and alerts
+            directly to subscribers through Telegram.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Subscription Management</h3>
+          <p>
+            Commercial structure for Free, Plus and Premium users,
+            including monthly and annual subscription logic.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Payment Infrastructure</h3>
+          <p>
+            Integrated payment workflow designed to support paid access
+            and automated subscriber activation.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Provider Resilience</h3>
+          <p>
+            Retry, fallback, cooldown and provider quarantine mechanisms
+            reduce dependence on a single data source.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Persistent Data Layer</h3>
+          <p>
+            Database-backed architecture supporting users, history,
+            subscriptions, favorites and operational state.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans" class="plans">
+    <div class="container">
+      <div class="section-title">
+        <h2>Subscription-ready architecture</h2>
+        <p>
+          Designed for differentiated plans, feature access and scan frequency.
+        </p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="plan-name">Free</div>
+          <div class="plan-sub">Entry tier</div>
+          <ul class="plan-list">
+            <li>Basic market monitoring</li>
+            <li>Longer scan interval</li>
+            <li>Core signal access</li>
+            <li>User onboarding funnel</li>
+          </ul>
+        </div>
+
+        <div class="card highlight">
+          <div class="plan-name">Plus</div>
+          <div class="plan-sub">Intermediate tier</div>
+          <ul class="plan-list">
+            <li>Faster scanning</li>
+            <li>Expanded opportunity data</li>
+            <li>Improved alert frequency</li>
+            <li>Paid subscription access</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="plan-name">Premium</div>
+          <div class="plan-sub">Top tier</div>
+          <ul class="plan-list">
+            <li>Highest scan frequency</li>
+            <li>Priority signal delivery</li>
+            <li>Advanced analysis access</li>
+            <li>Premium subscriber model</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <div class="container">
+      <div class="section-title">
+        <h2>Multi-provider market architecture</h2>
+        <p>
+          The project is designed to work with multiple market-data providers,
+          depending on API access, provider availability and account configuration.
+        </p>
+      </div>
+
+      <div class="architecture">
+        <div class="provider">GeckoTerminal</div>
+        <div class="provider">CoinGecko</div>
+        <div class="provider">DexScreener</div>
+        <div class="provider">Birdeye</div>
+        <div class="provider">DEXTools</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <strong>3</strong>
+          <span>Commercial tiers</span>
+        </div>
+
+        <div class="stat">
+          <strong>24/7</strong>
+          <span>Monitoring architecture</span>
+        </div>
+
+        <div class="stat">
+          <strong>Multi</strong>
+          <span>Provider design</span>
+        </div>
+
+        <div class="stat">
+          <strong>SaaS</strong>
+          <span>Recurring revenue model</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="acquisition">
+    <div class="container">
+      <div class="sale-box">
+        <h2>Built for commercialization and acquisition</h2>
+
+        <p>
+          Crypto Signals Multichain is an early-stage commercial software asset
+          with a modular Python codebase, Telegram automation, subscriber
+          management, payment infrastructure and a recurring-revenue business model.
+        </p>
+
+        <div class="sale-points">
+          <div>✓ Source code and project architecture</div>
+          <div>✓ Scanner and signal-delivery infrastructure</div>
+          <div>✓ Subscription system</div>
+          <div>✓ Payment integration code</div>
+          <div>✓ Database structure</div>
+          <div>✓ Telegram automation</div>
+          <div>✓ Provider integration layer</div>
+          <div>✓ Configuration and deployment structure</div>
+        </div>
+
+        <p class="disclaimer">
+          Private API keys, Telegram credentials, payment credentials and other
+          owner-specific secrets are not included in public materials and must
+          be configured by the buyer.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    Crypto Signals Multichain
+    <div class="disclaimer">
+      This website is for product and acquisition presentation purposes only.
+      Cryptocurrency markets involve substantial risk. No information on this
+      website constitutes financial or investment advice.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
